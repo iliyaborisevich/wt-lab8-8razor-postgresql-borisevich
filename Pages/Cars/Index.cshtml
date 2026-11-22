@@ -1,0 +1,41 @@
+@page
+@model wt_lab5_5razor_borisevich.Pages.Cars.IndexModel
+
+@{
+    ViewData["Title"] = "Автопарк";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">Автопарк</h1>
+            <p class="text-muted">Список доступных автомобилей</p>
+        </div>
+        <a asp-page="/Cars/Create" class="btn btn-primary shadow-sm">Добавить авто</a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var car in Model.Cars)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm rounded-4">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">ID: @car.Id</span>
+                        <h4 class="card-title fw-bold">@car.Brand @car.Model</h4>
+                        <p class="text-muted mb-1">Год выпуска: @car.Year</p>
+                        <p class="fs-4 fw-bold text-primary mb-3">@car.PricePerDay BYN <span class="fs-6 fw-normal text-muted">/ день</span></p>
+                        
+                        @if(car.IsAvailable) {
+                            <span class="badge bg-success">Доступен</span>
+                        } else {
+                            <span class="badge bg-danger">В аренде</span>
+                        }
+                    </div>
+                    <div class="card-footer bg-white border-top-0 pb-3">
+                        <a asp-page="/Cars/Details" asp-route-id="@car.Id" class="btn btn-outline-primary w-100">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

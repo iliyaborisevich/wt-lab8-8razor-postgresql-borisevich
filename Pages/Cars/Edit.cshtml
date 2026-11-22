@@ -1,0 +1,50 @@
+@page
+@model wt_lab5_5razor_borisevich.Pages.Cars.EditModel
+
+@{
+    ViewData["Title"] = "Редактирование";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm rounded-4 col-md-8 mx-auto">
+        <div class="card-body p-4">
+            <h2 class="mb-4">Редактирование автомобиля</h2>
+            
+            <form method="post">
+                <input type="hidden" asp-for="EditedCar.Id" />
+                
+                <div class="mb-3">
+                    <label asp-for="EditedCar.Brand" class="form-label">Марка</label>
+                    <input asp-for="EditedCar.Brand" class="form-control" />
+                    <span asp-validation-for="EditedCar.Brand" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EditedCar.Model" class="form-label">Модель</label>
+                    <input asp-for="EditedCar.Model" class="form-control" />
+                    <span asp-validation-for="EditedCar.Model" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EditedCar.Year" class="form-label">Год</label>
+                    <input asp-for="EditedCar.Year" class="form-control" />
+                    <span asp-validation-for="EditedCar.Year" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EditedCar.PricePerDay" class="form-label">Цена</label>
+                    <input asp-for="EditedCar.PricePerDay" class="form-control" />
+                    <span asp-validation-for="EditedCar.PricePerDay" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-4">
+                    <input asp-for="EditedCar.IsAvailable" class="form-check-input" />
+                    <label asp-for="EditedCar.IsAvailable" class="form-check-label">Доступен</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-page="./Index" class="btn btn-secondary">Назад</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

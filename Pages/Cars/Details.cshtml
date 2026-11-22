@@ -1,0 +1,29 @@
+@page
+@model wt_lab5_5razor_borisevich.Pages.Cars.DetailsModel
+
+@{
+    ViewData["Title"] = "Детали авто";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm rounded-4 col-md-8 mx-auto">
+        <div class="card-body p-4">
+            <h2 class="fw-bold mb-4">@Model.Car.Brand @Model.Car.Model</h2>
+            
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">ID:</span> <strong>@Model.Car.Id</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Год выпуска:</span> <strong>@Model.Car.Year</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Цена за день:</span> <strong>@Model.Car.PricePerDay BYN</strong></li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Статус:</span> 
+                    <strong class="@(Model.Car.IsAvailable ? "text-success" : "text-danger")">
+                        @(Model.Car.IsAvailable ? "Доступен" : "В аренде")
+                    </strong>
+                </li>
+            </ul>
+
+            <a asp-page="./Edit" asp-route-id="@Model.Car.Id" class="btn btn-warning">Редактировать</a>
+            <a asp-page="./Index" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </div>
+</div>
