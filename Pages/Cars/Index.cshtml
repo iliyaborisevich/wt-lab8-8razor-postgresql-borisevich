@@ -1,5 +1,5 @@
 @page
-@model wt_lab5_5razor_borisevich.Pages.Cars.IndexModel
+@model wt_lab8_8razor_postgresql_borisevich.Pages.Cars.IndexModel
 
 @{
     ViewData["Title"] = "Автопарк";
@@ -14,28 +14,46 @@
         <a asp-page="/Cars/Create" class="btn btn-primary shadow-sm">Добавить авто</a>
     </div>
 
-    <div class="row g-4">
-        @foreach (var car in Model.Cars)
-        {
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm rounded-4">
-                    <div class="card-body">
-                        <span class="badge bg-secondary mb-2">ID: @car.Id</span>
-                        <h4 class="card-title fw-bold">@car.Brand @car.Model</h4>
-                        <p class="text-muted mb-1">Год выпуска: @car.Year</p>
-                        <p class="fs-4 fw-bold text-primary mb-3">@car.PricePerDay BYN <span class="fs-6 fw-normal text-muted">/ день</span></p>
-                        
-                        @if(car.IsAvailable) {
-                            <span class="badge bg-success">Доступен</span>
-                        } else {
-                            <span class="badge bg-danger">В аренде</span>
-                        }
-                    </div>
-                    <div class="card-footer bg-white border-top-0 pb-3">
-                        <a asp-page="/Cars/Details" asp-route-id="@car.Id" class="btn btn-outline-primary w-100">Подробнее</a>
+    <form method="get" class="mb-4 d-flex gap-2">
+        <input type="text" name="Search" value="@Model.Search" placeholder="Поиск по бренду" class="form-control" style="max-width: 300px;" />
+        <button type="submit" class="btn btn-outline-primary">Найти</button>
+        <a asp-page="/Cars/Index" class="btn btn-outline-secondary">Сбросить</a>
+    </form>
+
+    @if (!Model.Cars.Any())
+    {
+        <div class="alert alert-info">Ничего не найдено.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var car in Model.Cars)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">ID: @car.Id</span>
+                            <h4 class="card-title fw-bold">@car.Brand @car.Model</h4>
+                            <p class="text-muted mb-1">Год выпуска: @car.Year</p>
+                            <p class="fs-4 fw-bold text-primary mb-3">
+                                @car.PricePerDay BYN <span class="fs-6 fw-normal text-muted">/ день</span>
+                            </p>
+
+                            @if (car.IsAvailable)
+                            {
+                                <span class="badge bg-success">Доступен</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">В аренде</span>
+                            }
+                        </div>
+                        <div class="card-footer bg-white border-top-0 pb-3">
+                            <a asp-page="/Cars/Details" asp-route-id="@car.Id" class="btn btn-outline-primary w-100">Подробнее</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        }
-    </div>
+            }
+        </div>
+    }
 </div>

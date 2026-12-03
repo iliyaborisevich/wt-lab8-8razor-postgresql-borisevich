@@ -1,29 +1,29 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using wt_lab5_5razor_borisevich.Data;
-using wt_lab5_5razor_borisevich.Models;
+using wt_lab8_8razor_postgresql_borisevich.Data;
+using wt_lab8_8razor_postgresql_borisevich.Models;
 
-namespace wt_lab5_5razor_borisevich.Pages.Cars;
+namespace wt_lab8_8razor_postgresql_borisevich.Pages.Cars;
 
 public class CreateModel : PageModel
 {
-    [BindProperty]
-    public Car NewCar { get; set; } = new();
+    private readonly AppDbContext _context;
 
-    public void OnGet()
+    public CreateModel(AppDbContext context)
     {
+        _context = context;
     }
 
-    public IActionResult OnPost()
-    {
-        if (!ModelState.IsValid)
-        {
-            return Page(); // если есть ошибки валидации, остаемся на странице
-        }
+    [BindProperty]
+public Car NewCar { get; set; } = new();
 
-        NewCar.Id = CarStore.Cars.Any() ? CarStore.Cars.Max(x => x.Id) + 1 : 1;
-        CarStore.Cars.Add(NewCar);
-        
+    public IActionResult OnGet() => Page();
+
+    public async Task<IActionResult> OnPostAsync()
+    {
+        if (!ModelState.IsValid) return Page();
+        _context.Cars.Add(NewCar);
+await _context.SaveChangesAsync();
         return RedirectToPage("./Index");
     }
 }

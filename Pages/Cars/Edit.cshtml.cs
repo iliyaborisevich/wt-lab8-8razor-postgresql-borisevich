@@ -1,36 +1,36 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using wt_lab5_5razor_borisevich.Data;
-using wt_lab5_5razor_borisevich.Models;
+using Microsoft.EntityFrameworkCore;
+using wt_lab8_8razor_postgresql_borisevich.Data;
+using wt_lab8_8razor_postgresql_borisevich.Models;
 
-namespace wt_lab5_5razor_borisevich.Pages.Cars;
+namespace wt_lab8_8razor_postgresql_borisevich.Pages.Cars;
 
 public class EditModel : PageModel
 {
-    [BindProperty]
-    public Car? EditedCar { get; set; }
+    private readonly AppDbContext _context;
 
-    public IActionResult OnGet(int id)
+    public EditModel(AppDbContext context)
     {
-        EditedCar = CarStore.Cars.FirstOrDefault(x => x.Id == id);
+        _context = context;
+    }
+
+    [BindProperty]
+    public Car EditedCar { get; set; } = new();
+
+    public async Task<IActionResult> OnGetAsync(int? id)
+    {
+        if (id == null) return NotFound();
+        EditedCar = await _context.Cars.FindAsync(id);
         if (EditedCar == null) return NotFound();
         return Page();
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid) return Page();
-
-        var existing = CarStore.Cars.FirstOrDefault(x => x.Id == EditedCar!.Id);
-        if (existing != null)
-        {
-            existing.Brand = EditedCar!.Brand;
-            existing.Model = EditedCar.Model;
-            existing.Year = EditedCar.Year;
-            existing.PricePerDay = EditedCar.PricePerDay;
-            existing.IsAvailable = EditedCar.IsAvailable;
-        }
-
+        _context.Attach(EditedCar).State = EntityState.Modified;
+        await _context.SaveChangesAsync();
         return RedirectToPage("./Index");
     }
 }

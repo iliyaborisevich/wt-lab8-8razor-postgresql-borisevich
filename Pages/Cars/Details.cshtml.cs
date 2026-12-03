@@ -1,21 +1,26 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using wt_lab5_5razor_borisevich.Data;
-using wt_lab5_5razor_borisevich.Models;
+using wt_lab8_8razor_postgresql_borisevich.Data;
+using wt_lab8_8razor_postgresql_borisevich.Models;
 
-namespace wt_lab5_5razor_borisevich.Pages.Cars;
+namespace wt_lab8_8razor_postgresql_borisevich.Pages.Cars;
 
 public class DetailsModel : PageModel
 {
-    public Car? Car { get; set; }
+    private readonly AppDbContext _context;
 
-    public IActionResult OnGet(int id)
+    public DetailsModel(AppDbContext context)
     {
-        Car = CarStore.Cars.FirstOrDefault(x => x.Id == id);
-        if (Car == null)
-        {
-            return NotFound();
-        }
+        _context = context;
+    }
+
+    public Car Car { get; set; } = new();
+
+    public async Task<IActionResult> OnGetAsync(int? id)
+    {
+        if (id == null) return NotFound();
+        Car = await _context.Cars.FindAsync(id);
+        if (Car == null) return NotFound();
         return Page();
     }
 }

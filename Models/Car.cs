@@ -1,10 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace wt_lab5_5razor_borisevich.Models;
+namespace wt_lab8_8razor_postgresql_borisevich.Models;
 
 public class Car
 {
     public int Id { get; set; }
+
+public string Description { get; set; } = "";
 
     [Required(ErrorMessage = "Введите марку")]
     [StringLength(50)]
